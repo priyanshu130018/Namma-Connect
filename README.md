@@ -34,12 +34,13 @@ Key pillars of the platform:
 
 ## 2. User Roles & Capabilities
 
-The platform is built around two primary user-facing roles:
+The platform is built around three roles:
 
 ```text
        Namma Connect V2
         ├── USER (Traveler / Explorer)
-        └── PROVIDER (Host / Farmer / Experience Guide)
+        ├── PROVIDER (Host / Farmer / Experience Guide)
+        └── ADMIN (Platform Operations & Moderation)
 ```
 
 ### 🧑‍💼 USER (Traveler / Explorer)
@@ -60,6 +61,12 @@ The platform is built around two primary user-facing roles:
 - **Earnings & Financials**: Monitor real-time gross volume, net earnings after platform commission, and payout requests at `/provider/earnings`.
 - **Provider Analytics**: Track listing views, booking conversion rates, and revenue trends at `/provider/analytics`.
 - **Provider Profile & Settings**: Manage host biography, contact information, and business preferences.
+
+### 🛡️ ADMIN (Platform Operations & Moderation)
+- **Admin Dashboard**: Monitor platform-wide metrics and operational status at `/admin`.
+- **Users & Providers**: Manage user accounts, provider directories, and KYC verification queues at `/admin/users`, `/admin/providers`, and `/admin/providers/kyc`.
+- **Marketplace Moderation**: Review and moderate listings, bookings, payments, and user reviews at `/admin/listings`, `/admin/bookings`, `/admin/payments`, and `/admin/reviews`.
+- **Analytics & Support**: Inspect platform analytics and handle escalated support tickets at `/admin/analytics` and `/admin/tickets`.
 
 ---
 
@@ -99,11 +106,13 @@ namma_connect/
 │   │   ├── api/                   # REST API routers (/api/v2 and /health)
 │   │   ├── core/                  # Engine settings, security, logging, database
 │   │   ├── dependencies/          # FastAPI dependencies (auth, database, RBAC)
+│   │   ├── middleware/            # CORS, security headers, request context & exception handlers
 │   │   ├── models/                # SQLAlchemy declarative ORM models
-│   │   ├── modules/               # Domain modules (ai, booking, marketplace, payment, user, etc.)
+│   │   ├── modules/               # Domain modules (admin, ai, analytics, auth, booking, marketplace, etc.)
 │   │   ├── repositories/          # Data access repositories
 │   │   ├── schemas/               # Pydantic v2 validation models
 │   │   ├── services/              # Business logic services
+│   │   ├── tasks/                 # Celery asynchronous background tasks
 │   │   └── main.py                # Monolithic FastAPI app entry point
 │   ├── requirements.txt           # Python dependency manifest
 │   ├── scripts/                   # CLI utilities (seeding, vector benchmarks, smoke tests)
@@ -115,9 +124,12 @@ namma_connect/
 │   ├── src/                       # Application source
 │   │   ├── app/                   # Root App, router, error boundaries, providers
 │   │   ├── components/            # UI design system & AI workspace widgets
-│   │   ├── contexts/              # Auth, Theme, and I18n state contexts
-│   │   ├── layouts/               # PublicLayout, CustomerLayout, PartnerLayout
-│   │   ├── routes/                # Route handlers (customer, provider, public)
+│   │   ├── config/                # Frontend configuration & constants
+│   │   ├── hooks/                 # Custom React hooks
+│   │   ├── i18n/                  # Localization setup & locales (en, kn, hi)
+│   │   ├── layouts/               # PublicLayout, CustomerLayout, PartnerLayout, AdminLayout
+│   │   ├── lib/                   # Shared utilities, logger, query client & error helpers
+│   │   ├── routes/                # Route handlers (public, customer, partner, admin, guards)
 │   │   ├── services/              # Typed Axios API client targeting /api/v2
 │   │   └── types/                 # Shared TypeScript interfaces
 │   ├── tests/                     # Vitest component & integration test suites
@@ -186,7 +198,6 @@ source venv/bin/activate
 # Install dependencies
 pip install --upgrade pip
 pip install -r requirements.txt
-pip install pgvector
 
 # Run database migrations to head
 alembic upgrade head
@@ -250,7 +261,7 @@ flowchart TD
     end
 
     subgraph Backend ["FastAPI Gateway (/api/v2)"]
-        AuthMid["JWT Auth & Role Guard (USER / PROVIDER)"]
+        AuthMid["JWT Auth & Role Guard (USER / PROVIDER / ADMIN)"]
         MarketService["Marketplace & Search Service"]
         BookingService["Booking & Availability Service"]
         PaymentService["Payment & Razorpay Settlement Service"]
