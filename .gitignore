@@ -35,8 +35,6 @@ venv.bak/
 # Python packaging
 *.egg
 *.egg-info/
-dist/
-build/
 .eggs/
 
 # Coverage / testing
@@ -134,9 +132,6 @@ Desktop.ini
 *.log
 logs/
 log/
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
 
 # ---------------------------------------------------------
 # Temporary files
@@ -232,8 +227,3 @@ generated/
 *.orig
 *.rej
 *.old
-
-# ---------------------------------------------------------
-# Misc
-# ---------------------------------------------------------
-.DS_Store
