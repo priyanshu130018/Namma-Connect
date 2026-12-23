@@ -1,6 +1,6 @@
 fastapi>=0.110.0
 uvicorn[standard]>=0.28.0
-pydantic>=2.6.0
+pydantic[email]>=2.6.0
 pydantic-settings>=2.2.0
 sqlalchemy>=2.0.28
 asyncpg>=0.29.0
@@ -19,7 +19,6 @@ ruff>=0.4.0
 python-multipart>=0.0.9
 google-auth
 requests
-pydantic[email]
 email-validator
 pgvector
 celery>=5.3.6
