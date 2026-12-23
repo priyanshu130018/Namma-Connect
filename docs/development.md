@@ -69,7 +69,6 @@ source venv/bin/activate
 # Install dependencies
 pip install --upgrade pip
 pip install -r requirements.txt
-pip install pgvector
 
 # Run database schema migrations
 alembic upgrade head
@@ -150,11 +149,11 @@ pytest tests/ -m live -v
 ```bash
 cd frontend
 
-# Run all Vitest suites once
+# Run all Vitest suites once (`npm run test` is an alias for `vitest run`)
 npm run test:run
 
 # Run Vitest in watch mode
-npm run test
+npx vitest
 
 # Run a specific component test
 npx vitest run tests/components/namma_ai_agent.test.tsx
